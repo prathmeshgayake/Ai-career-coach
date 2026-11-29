@@ -318,7 +318,20 @@ export function getStore(): DataStore {
     return storeInstance;
   }
 
-  // If Firebase is configured, FirestoreStore is initialized lazily
+  // 1. If DATABASE_URL is configured (Supabase / PostgreSQL), use native PostgresStore!
+  if (process.env.DATABASE_URL) {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      const { PostgresStore } = require('./postgresStore');
+      storeInstance = new PostgresStore();
+      console.log('🐘 DataStore initialized with PostgreSQL / Supabase backend.');
+      return storeInstance!;
+    } catch (err) {
+      console.warn('Failed to initialize PostgresStore, falling back:', err);
+    }
+  }
+
+  // 2. If Firebase is configured, FirestoreStore is initialized lazily
   if (config.isFirebaseConfigured) {
     try {
       // eslint-disable-next-line @typescript-eslint/no-var-requires

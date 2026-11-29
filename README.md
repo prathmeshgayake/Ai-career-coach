@@ -1,4 +1,4 @@
-# 🚀 AI Career Coach — Production-Grade SaaS Platform
+``````# 🚀 AI Career Coach — Production-Grade SaaS Platform
 
 > **An AI-powered career accelerator that bridges the gap between students' GitHub codebases and real-world job requirements using Google Gemini AI, verified evidence extraction, visual analytics, continuous Git monitoring, and personalized career action plans.**
 

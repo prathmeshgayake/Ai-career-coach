@@ -18,8 +18,11 @@ router.get('/', (req: Request, res: Response) => {
       geminiConfigured: Boolean(config.geminiApiKey && config.geminiApiKey !== 'your_gemini_api_key_here'),
       geminiModel: GEMINI_DEFAULT_MODEL,
       githubTokenConfigured: Boolean(config.githubToken && config.githubToken !== 'your_github_token_here'),
+      postgresConfigured: Boolean(process.env.DATABASE_URL),
       firestoreConfigured: config.isFirebaseConfigured,
-      storageType: config.isFirebaseConfigured ? 'firestore' : 'json_file_store',
+      storageType: process.env.DATABASE_URL
+        ? 'postgresql_supabase'
+        : (config.isFirebaseConfigured ? 'firestore' : 'json_file_store'),
     },
   });
 });
